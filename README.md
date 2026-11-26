@@ -30,7 +30,7 @@ There are two ways to use each config:
 | [SEO & AEO Specialist](./seo-aeo-specialist/) | Keyword analysis, content planning, technical SEO, schema markup, and optimisation for AI answer engines. | ✅ Available |
 | [GHL Workflow Planner](./ghl-workflow-planner/) | Describe a business process and get a buildable GHL workflow back. Triggers, actions, conditions, the lot. | ✅ Available |
 | [GHL API Assistant](./ghl-api-assistant/) | Help with authentication setup, API calls, and endpoint reference for GHL integrations. | ✅ Available |
-| [AI Design Slop Check](./ai-design-slop-check/) | Stops the websites Claude builds from looking AI-generated. 20 tells to avoid, with fixes and a simple score. | ✅ Available |
+| [Web Design Polish](./web-design-polish/) | Makes the websites Claude builds look professionally designed, not AI-generated. 20 practical design rules plus 20 AI habits to avoid. | ✅ Available |
 
 ### Community / Paid
 
