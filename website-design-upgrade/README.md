@@ -1,4 +1,4 @@
-# 🎨 Web Design Polish - Claude Skill
+# 🎨 Website Design Upgrade - Claude Skill
 
 Makes the websites Claude builds look professionally designed instead of generic or AI-generated. Two checklists: 20 practical design rules to follow, and 20 AI design habits to avoid.
 
@@ -9,7 +9,7 @@ Makes the websites Claude builds look professionally designed instead of generic
 ## What's Included
 
 ```
-web-design-polish/
+website-design-upgrade/
 └── SKILL.md      ← the skill itself: both checklists, fixes and a scoring check
 ```
 
@@ -34,7 +34,7 @@ When building, Claude checks its own page against both lists before showing you.
 ## Quick Start
 
 ### Install the Skill (2 minutes)
-1. Download this `web-design-polish` folder
+1. Download this `website-design-upgrade` folder
 2. Zip the folder
 3. Open [claude.ai](https://claude.ai) and go to Settings > Customize > Skills
 4. Upload the zip file

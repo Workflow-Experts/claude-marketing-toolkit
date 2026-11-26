@@ -1,9 +1,9 @@
 ---
-name: web-design-polish
+name: website-design-upgrade
 description: Makes web pages look professionally designed rather than generic or AI-generated. Use this skill whenever the user asks Claude to design, build, mock up, restyle or review a website, landing page, hero section, SaaS page, app screen, form, dashboard or any front-end UI, and whenever they say a design "looks like AI", "looks generic", "looks off", "looks amateur" or "needs polish". Apply it while building (to get the details right first time) and when reviewing (to name and fix problems).
 ---
 
-# Web Design Polish
+# Website Design Upgrade
 
 Two lists. Use both.
 
