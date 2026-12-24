@@ -41,8 +41,8 @@ The **project instructions** are for when you want a dedicated SEO workspace. Cr
 ### Install the Skill (2 minutes)
 1. Download this `seo-aeo-specialist` folder
 2. Zip the folder
-3. Open [claude.ai](https://claude.ai) and go to Settings > Customize > Skills
-4. Upload the zip file
+3. In [Claude](https://claude.ai), go to Plugins > Add > Upload plugin and choose your zip. If your sidebar says Customize instead, go to Customize > Skills > + > Create skill > Upload a skill.
+4. Check that the skill is switched on
 5. Done. Claude loads the skill automatically when it detects SEO-related tasks.
 
 **Note:** You need Code Execution enabled for skills to work. Check Settings > Capabilities if the skill isn't triggering.
@@ -76,7 +76,7 @@ I want to rank for the featured snippet and get cited in AI Overviews.
 **FAQ Page Creation**
 ```
 I run a personal training business. Create an FAQ page with 10 questions 
-targeting People Also Ask results. Include the FAQPage schema markup.
+targeting People Also Ask results.
 ```
 
 **Schema Markup**
@@ -114,7 +114,7 @@ The factors that seem to matter most for getting cited:
 - **Freshness.** When was this published or last updated?
 - **Specificity.** Concrete data beats vague statements every time.
 
-FAQ pages work well for AEO because each Q&A pair stands on its own as a complete answer. Add FAQPage schema on top and both Google and AI engines can parse and reference it easily.
+FAQ pages work well for AEO because each Q&A pair stands on its own as a complete answer. Google stopped showing FAQ rich results on 7 May 2026, so FAQPage markup won't give a page extra space in Google.
 
 ---
 
@@ -132,20 +132,12 @@ Bring in data from your other tools. Export keyword data from Ahrefs or SEMrush 
 
 ---
 
-## Coming Soon
-
-- 🎥 Video walkthrough on YouTube showing how to install and use this skill
-- 📦 More skills: GHL Workflow Planner, GHL API Assistant, Marketing Funnel Architect
-
----
-
 ## About Workflow Experts
 
 Tutorials, tools, and templates for workflow automation and marketing.
 
-- 🎬 [YouTube](https://youtube.com/@WorkflowExperts) - Tutorials and walkthroughs
 - 💬 [Community](https://www.facebook.com/groups/workflowexperts/) - Get help and share what you build
-- 🔧 [GHL Snapshots](https://workflow-experts.com) - Pre-built automation workflows
+- 🌐 [Website](https://workflow-experts.com)
 
 ---
 

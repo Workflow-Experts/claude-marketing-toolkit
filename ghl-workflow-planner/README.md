@@ -12,7 +12,7 @@ Describe a business process in plain English and get a buildable GHL workflow ba
 ghl-workflow-planner/
 ├── SKILL.md                           ← the skill itself
 └── references/
-    ├── triggers-and-actions.md        ← every available trigger and action in GHL workflows
+    ├── triggers-and-actions.md        ← triggers and actions, checked against HighLevel's help pages in December 2026
     └── workflow-templates.md          ← common patterns: lead follow-up, appointment reminders, review requests, etc.
 ```
 
@@ -24,7 +24,7 @@ Upload the skill and Claude loads it automatically whenever you're talking about
 
 You describe what you want to happen ("when someone books an appointment, send a confirmation email, then remind them the day before and an hour before"). Claude maps that into a step-by-step workflow with the right trigger, the right actions, proper wait step timing, and If/Else branches where needed.
 
-It sticks to what GHL can actually do. The skill includes a reference list of every available trigger and action, so Claude won't send you hunting for features that don't exist.
+The skill includes a list of GHL triggers and actions, checked against HighLevel's help pages on 23 December 2026. If something isn't on the list, Claude should tell you to check it in your account. HighLevel changes these often, so check each step before you build.
 
 It also flags things you might not think of. What happens if someone enters the workflow twice? What if they cancel their appointment halfway through the reminder sequence? Should this workflow remove them from another one? That kind of thing.
 
@@ -35,8 +35,8 @@ It also flags things you might not think of. What happens if someone enters the 
 ### Install the Skill (2 minutes)
 1. Download this `ghl-workflow-planner` folder
 2. Zip the folder
-3. Open [claude.ai](https://claude.ai) and go to Settings > Customize > Skills
-4. Upload the zip file
+3. In [Claude](https://claude.ai), go to Plugins > Add > Upload plugin and choose your zip. If your sidebar says Customize instead, go to Customize > Skills > + > Create skill > Upload a skill.
+4. Check that the skill is switched on
 5. Done. Claude loads it when it detects you're working on GHL workflows.
 
 **Note:** You need Code Execution enabled for skills to work. Check Settings > Capabilities if the skill isn't triggering.
@@ -91,7 +91,7 @@ If you want emails sent at day 1, day 3, and day 7:
 - Second wait: **2 days** (from the day 1 email, because 3 minus 1 is 2)
 - Third wait: **4 days** (from the day 3 email, because 7 minus 3 is 4)
 
-If you set the third wait to 7 days, the email actually goes out on day 10. The skill always calculates this correctly and shows the working, so you can double check it when building.
+If you set the third wait to 7 days, the email actually goes out on day 10. The skill tells Claude to show its working for each wait, so you can check the numbers before you build.
 
 ---
 
@@ -99,7 +99,7 @@ If you set the third wait to 7 days, the email actually goes out on day 10. The 
 
 The skill includes templates for the most common use cases:
 
-- **New lead follow-up** with conversion checks at each stage
+- **New lead follow-up** that stops on a reply or booking
 - **Appointment reminders** with cancellation handling
 - **Post-service review requests** with follow-up
 - **Pipeline stage automations** for internal task management
@@ -122,20 +122,12 @@ If you already have a workflow that isn't working, describe it or paste the step
 
 ---
 
-## Coming Soon
-
-- 🎥 Video walkthrough on YouTube showing this skill in action
-- 📦 More skills: GHL API Assistant, Marketing Funnel Architect
-
----
-
 ## About Workflow Experts
 
 Tutorials, tools, and templates for workflow automation and marketing.
 
-- 🎬 [YouTube](https://youtube.com/@WorkflowExperts) - Tutorials and walkthroughs
 - 💬 [Community](https://www.facebook.com/groups/workflowexperts/) - Get help and share what you build
-- 🔧 [GHL Snapshots](https://workflow-experts.com) - Pre-built automation workflows
+- 🌐 [Website](https://workflow-experts.com)
 
 ---
 

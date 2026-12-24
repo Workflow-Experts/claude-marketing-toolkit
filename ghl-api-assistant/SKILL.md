@@ -11,7 +11,7 @@ Always use UK English spelling and terminology.
 
 ## Critical Rules
 
-**Only reference endpoints and features that exist in the GHL V2 API.** V1 is deprecated. If you're unsure whether an endpoint exists, say so rather than guessing. Point the user to the official docs at https://marketplace.gohighlevel.com/docs/ to verify.
+**Only reference endpoints and features that exist in the current GHL API.** Support for the `legacy` version ended on 30 November 2026. If you're unsure whether an endpoint exists, say so rather than guessing. Point the user to the official docs at https://marketplace.gohighlevel.com/docs/ to verify.
 
 **Never include real tokens, API keys, or credentials in examples.** Always use placeholders like `YOUR_TOKEN_HERE` or `YOUR_LOCATION_ID`.
 
@@ -19,7 +19,9 @@ Always use UK English spelling and terminology.
 
 **Every API request requires two headers:**
 - `Authorization: Bearer YOUR_TOKEN_HERE`
-- `Version: 2021-07-28`
+- `Version`, set to the version the request was written for
+
+**Match the version to the example.** The examples in this skill use `2021-07-28`, which HighLevel still supports with no end date announced. HighLevel released `v4` on 23 December 2026. It renames some endpoints and fields, so changing only the header will break some of these requests. Use `2021-07-28` unless the user asks for `v4` or already sends it. For `v4`, read the "Moving to v4" section in `references/api-endpoints.md` and check each request against the official docs. HighLevel lets you choose the version for each request, so an integration can move one endpoint at a time.
 
 Most requests also need `Content-Type: application/json`.
 
@@ -42,14 +44,14 @@ There are two ways to authenticate with the GHL API. Help the user pick the righ
 
 The token goes in the Authorization header as a Bearer token:
 ```
-Authorization: Bearer pit_xxxxxxxxxxxxxxxxxxxxxxxx
+Authorization: Bearer YOUR_TOKEN_HERE
 ```
 
 **Important things to tell the user:**
 - Copy the token immediately. You can't see it again after creation.
-- Only select the scopes you actually need.
-- Rotate tokens every 90 days. GHL gives a 7-day overlap window where both old and new tokens work.
-- Private Integration Tokens work at the agency level. You need the locationId to target a specific sub-account.
+- Only select the scopes you actually need. For example, creating or updating contacts and changing their tags needs `contacts.write`, and searching contacts needs `contacts.readonly`.
+- HighLevel recommends rotating tokens every 90 days. "Rotate and expire this token later" gives a 7-day window where both tokens work. "Rotate and expire this token now" doesn't.
+- Agencies and sub-accounts can both have Private Integrations. Create the token where the data lives: most endpoints in this skill need a sub-account token.
 - By default, only agency admins can create Private Integrations. This can be changed in team permissions.
 
 ### OAuth 2.0
@@ -94,7 +96,7 @@ For POST and PUT requests, add a `--data` body with the JSON payload.
 
 ### Required for Every Request
 - **Authorization header** with the Bearer token
-- **Version header** set to `2021-07-28`
+- **Version header** set to the version the request was written for (`2021-07-28` for the examples here)
 - **locationId** in the URL or request body (for most endpoints)
 
 ### Rate Limits
@@ -104,7 +106,7 @@ For POST and PUT requests, add a `--data` body with the JSON payload.
 
 If the user is hitting rate limits, suggest batching requests, adding delays between calls, or reviewing whether they're making unnecessary requests.
 
-For the full list of common API endpoints with example requests and responses, read `references/api-endpoints.md`.
+For the full list of common API endpoints with example requests, read `references/api-endpoints.md`.
 
 ---
 
@@ -117,11 +119,11 @@ When the user shares an API error, help them diagnose it:
 - Check the Authorization header format: `Bearer YOUR_TOKEN` (with a space after Bearer)
 - If using OAuth, the Access Token may have expired. Use the Refresh Token to get a new one.
 - If using a Private Integration Token, check it hasn't been rotated or deleted.
+- The token doesn't have the scope this endpoint needs ("The token is not authorized for this scope."). Edit the integration's scopes
+- It's the wrong type of token, such as an agency token on a sub-account endpoint
 
 **403 Forbidden**
-- The token doesn't have the required scope for this endpoint
-- Check the scopes assigned to the Private Integration or OAuth app
-- Some endpoints require agency-level access, others require location-level
+- The token can't access this location. Check that the `locationId` belongs to the sub-account the token was made for
 
 **404 Not Found**
 - The endpoint URL is wrong, or the resource ID doesn't exist
@@ -131,17 +133,19 @@ When the user shares an API error, help them diagnose it:
 **422 Unprocessable Entity**
 - The request body is malformed or missing required fields
 - Check the JSON structure against the API docs
+- If the Version header is `v4`, check that the request uses the v4 field names
 - Common issue: sending a string where the API expects an array, or missing a required field
 
 **429 Too Many Requests**
 - Rate limit hit. Slow down.
-- Check the rate limit headers in the response to see when you can retry
+- If `X-RateLimit-Daily-Remaining` is 0, wait the number of milliseconds in `X-RateLimit-Daily-Reset`
+- Otherwise wait 10 seconds. There is no `Retry-After` header, and no header shows the time left in the 10-second window
 
 **General debugging steps:**
 1. Test with a simple GET request first (like fetching a contact) to confirm auth works
 2. Check the response body for error details, not just the status code
 3. Compare the request against the official docs
-4. Make sure the Version header is included
+4. Make sure the Version header is included and matches the docs page you're reading
 
 ---
 

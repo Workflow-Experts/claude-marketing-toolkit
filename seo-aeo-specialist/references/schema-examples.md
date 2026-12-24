@@ -4,7 +4,7 @@ Ready-made JSON-LD templates for the most common schema types. When the user nee
 
 Always remind the user to:
 1. Place the JSON-LD in a `<script type="application/ld+json">` tag in the `<head>` section or before `</body>`
-2. Test with Google's Rich Results Test (https://search.google.com/test/rich-results) after implementation
+2. Test after implementation. Use Google's Rich Results Test (https://search.google.com/test/rich-results) for types Google still supports, and the Schema Markup Validator (https://validator.schema.org) for FAQPage and HowTo
 3. Make sure the schema matches the visible page content exactly
 
 ---
@@ -72,7 +72,7 @@ Use for any business with a physical location or defined service area. Replace L
 
 ## FAQPage
 
-Use for any page with question-and-answer content. Each question-answer pair must be visible on the page.
+Google stopped showing FAQ rich results on 7 May 2026, so FAQPage markup won't give a page extra space in Google. Only add it if the user has another reason to. Each question-answer pair must be visible on the page.
 
 ```json
 {
@@ -147,7 +147,7 @@ Use for blog posts and articles. BlogPosting is a more specific subtype of Artic
 
 ## HowTo
 
-Use for step-by-step guides and tutorials. Each step must match visible content on the page.
+Google no longer shows a rich result for HowTo. The markup is still valid schema.org. Each step must match visible content on the page.
 
 ```json
 {
@@ -317,7 +317,7 @@ Use on the about page or homepage for company-level information.
 Pages often benefit from more than one schema type. For example, a local plumber's blog post about fixing a leaking tap might use:
 
 - **BlogPosting** for the article itself
-- **HowTo** for the step-by-step instructions within it
+- **HowTo** for the step-by-step instructions within it (optional, as Google no longer shows a rich result for it)
 - **LocalBusiness** sitewide or on the page if it includes business contact details
 
 Multiple schemas can coexist on the same page. Place each in its own `<script type="application/ld+json">` tag, or combine them in a single tag using the `@graph` property:

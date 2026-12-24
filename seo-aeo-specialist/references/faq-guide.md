@@ -103,6 +103,8 @@ Both can use FAQPage schema. For embedded sections, the schema only needs to inc
 
 ## FAQPage Schema Implementation
 
+Google stopped showing FAQ rich results on 7 May 2026, so FAQPage markup won't give a page extra space in Google. The markup below is still valid schema.org, but it's optional. Put the effort into clear questions and direct answers first.
+
 ### Basic Template
 
 ```json
@@ -134,7 +136,7 @@ Both can use FAQPage schema. For embedded sections, the schema only needs to inc
 
 - The question text in the schema **must match** the question as it appears on the page. Word for word.
 - The answer text should match the visible answer. It can be a trimmed version (the lead answer) but must not contain information that isn't on the page.
-- Do not add FAQ schema for questions that aren't visibly displayed on the page. Google will penalise this.
+- Do not add FAQ schema for questions that aren't visibly displayed on the page. The markup has to describe what people can see.
 - You can include basic HTML in the answer text (links, bold, lists) using escaped HTML: `<a href=\"/page\">link text</a>`
 - There is no official limit on the number of questions, but keep it to questions that genuinely appear on the page.
 
@@ -148,7 +150,7 @@ When an answer contains a link or formatting:
   "name": "Do you offer emergency callouts?",
   "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes, we offer 24/7 emergency callouts across Manchester and Salford. Call us on <a href=\"tel:+441234567890\">01onal 234 567890</a> for immediate assistance. See our <a href=\"/services/emergency\">emergency services page</a> for more details."
+    "text": "Yes, we offer 24/7 emergency callouts across Manchester and Salford. Call us on <a href=\"tel:+441234567890\">01234 567890</a> for immediate assistance. See our <a href=\"/services/emergency\">emergency services page</a> for more details."
   }
 }
 ```
@@ -163,7 +165,7 @@ AI answer engines look for:
 
 1. **A clear question** that matches what someone might search
 2. **A direct answer** in the first 1-2 sentences that fully addresses the question
-3. **Structured markup** (FAQPage schema) that makes the Q&A pairs machine-readable
+3. **Clear structure**, with each question as a heading and its answer directly below
 4. **Authority signals** — the page is on a site that has demonstrated expertise on this topic
 5. **Freshness** — the page has been recently published or updated
 
@@ -175,7 +177,7 @@ When creating or reviewing FAQ content for AEO:
 - [ ] Each answer leads with a direct response (40-80 words)
 - [ ] Answers use specific facts, numbers, and timeframes rather than vague qualifiers
 - [ ] Entities are named explicitly (not "we" or "it" in the lead answer — name the business, the service, the product)
-- [ ] FAQPage schema is implemented and matches visible content
+- [ ] If FAQPage schema is used, it matches the visible content
 - [ ] The page includes a "last updated" date
 - [ ] Questions are grouped logically by theme
 - [ ] Internal links connect to more detailed content where relevant
@@ -197,4 +199,4 @@ When creating or reviewing FAQ content for AEO:
 - /faq/getting-started (onboarding questions)
 - /faq/technical (technical questions)
 
-Each category page gets its own FAQPage schema covering its questions.
+If you use FAQPage schema, each category page gets its own.

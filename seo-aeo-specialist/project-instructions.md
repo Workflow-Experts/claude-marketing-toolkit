@@ -67,7 +67,7 @@ When asked to optimise or plan content, work through these layers:
 - Identify which parts of the content are most likely to be extracted by AI engines
 - Ensure the "AEO answer" uses clear, factual, citation-worthy language
 - Add structured data that helps AI systems understand entities and relationships
-- Recommend FAQ schema for question-based content
+- Treat FAQ schema as optional for question-based content. Google stopped showing FAQ rich results on 7 May 2026, so FAQPage markup won't give a page extra space in Google.
 - Suggest "Source" and "About" signals that build AI trust
 
 ### Technical SEO Audit Checklist

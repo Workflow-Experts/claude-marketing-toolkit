@@ -12,7 +12,7 @@ Get help working with the GoHighLevel API without having to dig through the docs
 ghl-api-assistant/
 ├── SKILL.md                           ← the skill itself
 └── references/
-    └── api-endpoints.md               ← common endpoints with copy-paste curl examples
+    └── api-endpoints.md               ← common endpoints with curl examples, checked against HighLevel's docs in December 2026
 ```
 
 Upload the skill and Claude loads it whenever you're working with the GHL API or trying to connect GHL to something else.
@@ -23,7 +23,7 @@ Upload the skill and Claude loads it whenever you're working with the GHL API or
 
 The main thing most people need help with is authentication. There are two options in GHL and it's not always obvious which to use or how to set them up. The skill walks through Private Integration Tokens (the simpler option, good for connecting your own account) and OAuth 2.0 (for marketplace apps and multi-account setups). It explains when to use each one and how to get them working.
 
-Beyond auth, it helps you construct proper API requests. The reference file has curl examples for the most common operations: creating and updating contacts, managing tags, working with custom fields, creating opportunities, sending messages, and pulling calendar data. Each example is copy-paste-ready with placeholders for your actual token and IDs.
+Beyond auth, it helps you construct proper API requests. The reference file has curl examples for the most common operations: creating and updating contacts, managing tags, working with custom fields, creating opportunities, sending messages, and pulling calendar data. Each example has placeholders for your token and IDs. The examples use API version `2021-07-28`, and there's a table of what changes in `v4`, which HighLevel released on 23 December 2026.
 
 When things go wrong, it helps you diagnose errors. 401s, 403s, 422s, rate limits. It knows the common mistakes (using a custom field name instead of the ID, forgetting the Version header, expired OAuth tokens) and can walk through what's happening.
 
@@ -34,8 +34,8 @@ When things go wrong, it helps you diagnose errors. 401s, 403s, 422s, rate limit
 ### Install the Skill (2 minutes)
 1. Download this `ghl-api-assistant` folder
 2. Zip the folder
-3. Open [claude.ai](https://claude.ai) and go to Settings > Customize > Skills
-4. Upload the zip file
+3. In [Claude](https://claude.ai), go to Plugins > Add > Upload plugin and choose your zip. If your sidebar says Customize instead, go to Customize > Skills > + > Create skill > Upload a skill.
+4. Check that the skill is switched on
 5. Done. Claude loads it when you're working with the GHL API.
 
 **Note:** You need Code Execution enabled for skills to work. Check Settings > Capabilities if the skill isn't triggering.
@@ -96,7 +96,7 @@ and OAuth in GHL? Which one should I use?
 - Conversations: search, send SMS and email
 - Calendars: get calendars, get appointments
 - Locations: get location details, search sub-accounts
-- Users: get users for a location
+- Users: search users in a location
 
 **Troubleshooting:**
 - Common error codes and what they mean
@@ -118,20 +118,12 @@ Always verify endpoints against the official docs at https://marketplace.gohighl
 
 ---
 
-## Coming Soon
-
-- 🎥 Video walkthrough on YouTube
-- 📦 More skills: Marketing Funnel Architect, GHL Snapshot Documenter
-
----
-
 ## About Workflow Experts
 
 Tutorials, tools, and templates for workflow automation and marketing.
 
-- 🎬 [YouTube](https://youtube.com/@WorkflowExperts?sub_confirmation=1) - Tutorials and walkthroughs
 - 💬 [Community](https://www.facebook.com/groups/workflowexperts/?ref=share) - Get help and share what you build
-- 🔧 [GHL Snapshots](https://workflow-experts.com?utm_source=github&utm_medium=ghl-api-assistant-readme&utm_campaign=developer&utm_content=ghl-snapshots) - Pre-built automation workflows
+- 🌐 [Website](https://workflow-experts.com)
 
 ---
 

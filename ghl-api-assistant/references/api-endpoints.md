@@ -4,6 +4,8 @@ Example requests for the most commonly used GHL API endpoints. All examples use 
 
 These curl examples can be pasted directly into Postman's URL bar and it will auto-format the method, headers, and body for you. They also translate directly into HTTP module settings in Make/n8n.
 
+These examples were checked against HighLevel's `2021-07-28` docs on 23 December 2026. They haven't been run against a live account. If you're using `v4`, read "Moving to v4" near the end first.
+
 Every request needs these headers:
 ```
 Authorization: Bearer YOUR_TOKEN_HERE
@@ -41,6 +43,8 @@ curl --request POST \
 ### Upsert a Contact (Create or Update)
 
 This is usually what you want instead of separate create/update calls. It creates the contact if they don't exist, or updates them if they do. Matching is based on your location's "Allow Duplicate Contact" settings (email, phone, or both).
+
+**Leave `tags` out of this request.** On an existing contact, the list you send replaces every tag they have. Use the Add Tags endpoint instead.
 
 ```bash
 curl --request POST \
@@ -90,9 +94,7 @@ curl --request POST \
   }'
 ```
 
-This endpoint supports advanced filter combinations. Check the official docs for the full list of filterable fields and operators: https://marketplace.gohighlevel.com/docs/ghl/contacts/search-contacts-advanced/
-
-**Note:** The older `GET /contacts/?locationId=X&query=Y` endpoint still works for simple lookups but is marked as deprecated. Use `POST /contacts/search` for anything new.
+This endpoint supports advanced filter combinations. Check the official docs for the full list of filterable fields and operators: https://marketplace.gohighlevel.com/docs/2021-07-28/ghl/contacts/search-contacts-advanced
 
 ### Update a Contact
 
@@ -103,12 +105,13 @@ curl --request PUT \
   --header 'Content-Type: application/json' \
   --header 'Version: 2021-07-28' \
   --data '{
-    "firstName": "Jane",
-    "tags": ["client-active", "vip"]
+    "firstName": "Jane"
   }'
 ```
 
 Only include the fields you want to change. Fields you don't include stay as they are.
+
+**Don't use this endpoint to add a tag.** Sending `tags` here replaces every tag on the contact. Use the Add Tags endpoint below.
 
 ### Delete a Contact
 
@@ -162,7 +165,7 @@ curl --request GET \
   --header 'Version: 2021-07-28'
 ```
 
-This returns all custom fields with their IDs, names, and types. You need the field **ID** (not the name) to set values on contacts.
+This returns all custom fields with their IDs, names, and types. To set a value on a contact, you need the field's ID or its key. The display name won't work.
 
 ### Set a Custom Field Value on a Contact
 
@@ -178,13 +181,15 @@ curl --request PUT \
     "customFields": [
       {
         "key": "custom_field_for_testing",
-        "value": "the value you want to set"
+        "fieldValue": "the value you want to set"
       }
     ]
   }'
 ```
 
 You can also use `"id"` instead of `"key"` if you have the field ID, but the key is usually quicker to find.
+
+Older examples use `field_value`. HighLevel has deprecated it on `2021-07-28` and removed it in `v4`, so use `fieldValue`. This applies to contacts. For creating or updating opportunities on `2021-07-28`, the documented name is still `field_value`.
 
 ---
 
@@ -204,11 +209,27 @@ curl --request GET \
 ### Search Opportunities
 
 ```bash
-curl --request GET \
-  --url 'https://services.leadconnectorhq.com/opportunities/search?location_id=LOCATION_ID&pipeline_id=PIPELINE_ID' \
+curl --request POST \
+  --url 'https://services.leadconnectorhq.com/opportunities/search' \
   --header 'Authorization: Bearer YOUR_TOKEN_HERE' \
-  --header 'Version: 2021-07-28'
+  --header 'Content-Type: application/json' \
+  --header 'Version: 2021-07-28' \
+  --data '{
+    "locationId": "LOCATION_ID",
+    "limit": 100,
+    "page": 1,
+    "filters": [
+      { "field": "pipeline_id", "operator": "eq", "value": "PIPELINE_ID" },
+      { "field": "status", "operator": "eq", "value": "open" }
+    ]
+  }'
 ```
+
+This returns the open opportunities in one pipeline. Filters are combined with AND unless you group them. The maximum `limit` is 500. Increase `page` until a page comes back with fewer results than `limit`. To go past 10,000 records, copy the last opportunity's `sort` value into `searchAfter` unchanged and leave out `page`. Stop when a page comes back empty.
+
+Filter names use snake_case. The full list is in the docs: https://marketplace.gohighlevel.com/docs/2021-07-28/ghl/opportunities/search-opportunities-advanced
+
+The older `GET /opportunities/search` endpoint is deprecated.
 
 ### Create an Opportunity
 
@@ -295,7 +316,7 @@ curl --request GET \
   --header 'Version: 2021-07-28'
 ```
 
-`startTime` and `endTime` are Unix timestamps in milliseconds.
+`startTime` and `endTime` are Unix timestamps in milliseconds. You need one of `calendarId`, `userId` or `groupId`.
 
 ---
 
@@ -323,14 +344,16 @@ curl --request GET \
 
 ## Users
 
-### Get Users for a Location
+### Search Users in a Location
 
 ```bash
 curl --request GET \
-  --url 'https://services.leadconnectorhq.com/users/?locationId=LOCATION_ID' \
+  --url 'https://services.leadconnectorhq.com/users/search?companyId=COMPANY_ID&locationId=LOCATION_ID' \
   --header 'Authorization: Bearer YOUR_TOKEN_HERE' \
   --header 'Version: 2021-07-28'
 ```
+
+`companyId` is required. The older `GET /users/?locationId=` endpoint is deprecated.
 
 ---
 
@@ -363,11 +386,28 @@ Most operations require IDs. Here's where to find them:
 
 Different endpoints use different pagination approaches:
 
-**POST /contacts/search** uses page-based pagination. Set `page` and `pageLimit` in the request body. Increment `page` to get the next batch.
+**POST /contacts/search** uses page-based pagination. Set `page` and `pageLimit` in the request body. Increment `page` to get the next batch. The maximum is 500 per page and 10,000 records in total. To go further, use `searchAfter` with the value from the last contact you received.
 
-**Older GET endpoints** (like `GET /contacts/`) use cursor-based pagination with `startAfter` (a Unix timestamp in milliseconds) and `startAfterId` (the contact ID) as query parameters. These values come back in the response metadata. Pass them into your next request to get the next page. Keep going until the response returns fewer results than your limit.
+Limits vary by endpoint, so check the docs page for the one you're using.
 
-Default results per page is typically 20. Maximum is usually 100. Check the specific endpoint docs for exact limits.
+---
+
+## Moving to v4
+
+HighLevel released `v4` on 23 December 2026. These changes affect the examples above:
+
+| Example | 2021-07-28 | v4 |
+|---|---|---|
+| Create or upsert a contact | `locationId` in the body | `locationId` removed from the body for a sub-account token. Any other token still has to send it |
+| Update a contact | `PUT /contacts/{contactId}` | `PATCH /contacts/{contactId}`, with no `locationId` in the body |
+| Remove tags | `DELETE /contacts/{contactId}/tags` | `POST /contacts/{contactId}/tags/remove` |
+| Add to a workflow | `POST /contacts/{contactId}/workflow/{workflowId}` | `POST /contacts/{contactId}/workflows/{workflowId}` |
+| Get custom fields | `GET /locations/{locationId}/customFields` | `GET /custom-fields/?objectKey=contact&documentType=FIELD` |
+| Write custom field values on a contact | `fieldValue` (`field_value` still accepted) | `fieldValue` only |
+| Read custom field values on a contact | `value` in the response | `fieldValue` in the response |
+| Create or update an opportunity | | `monetaryValue` must be a number, 0 or more |
+
+This table doesn't cover every change. Read the [migration guide](https://marketplace.gohighlevel.com/docs/migration-guide) and test before you switch live traffic.
 
 ---
 

@@ -11,11 +11,11 @@ Always use UK English spelling and terminology.
 
 ## Critical Rules
 
-**Only recommend triggers and actions that actually exist in GHL.** Do not invent actions, conditions, or features. If you're unsure whether something exists, say so. The user will waste time searching for something that isn't there if you make it up.
+**Only recommend triggers and actions that exist in GHL.** Do not invent actions, conditions, or features. The user will waste time searching for something that isn't there if you make it up.
 
-For the full list of available triggers and actions, read `references/triggers-and-actions.md`. Only use what's listed there.
+Read `references/triggers-and-actions.md` before you plan anything. It separates confirmed names from names the user should check. The list isn't complete, so if something is missing from it, say you can't confirm it. Don't tell the user GHL can't do it.
 
-**Wait steps work backwards, not forwards.** This is the most common mistake. When calculating wait step timing, always work backwards from the current wait to the previous wait step (or the workflow entry point if there is no previous wait). Do not calculate from the workflow entry time.
+**Each wait counts from the step before it, not from when the contact entered.** This is a common mistake. To get the length of a wait, take the day you want the step to happen and subtract the day of the step before it.
 
 Example: If you want emails sent at day 1, day 3, and day 7 after entry:
 - First wait: 1 day (from entry)
@@ -35,10 +35,10 @@ Before mapping anything, make sure you understand:
 - Who is involved? (Contact, team member, both?)
 - Are there any conditions or branches? (Different paths based on what happens?)
 
-Ask if anything is unclear. Don't assume.
+If the answer would change the trigger or the main path, ask before you map anything. For smaller gaps, state your assumption, give the plan, and put the question at the end.
 
 ### 2. Identify the Trigger
-Every workflow starts with exactly one trigger. Pick the right one from the triggers list. If the user's description could match multiple triggers, ask which event should kick it off.
+Pick the trigger that matches the event. A workflow can have more than one trigger, and any of them can start it. If the user's description could match several, ask which events should start it. If you use more than one, check that every step works whichever trigger fired.
 
 ### 3. Map the Steps
 Lay out the workflow as a numbered sequence. For each step, specify:
@@ -57,6 +57,8 @@ When a workflow needs If/Else logic:
 After mapping the main flow, flag potential issues:
 - What happens if the contact enters this workflow twice?
 - What if the trigger fires but a key piece of data is missing?
+- Should the contact be allowed to re-enter? Tell the user to check the re-entry setting. HighLevel says appointment and invoice triggers ignore it and let the contact in for every appointment or invoice (its pages disagree about rescheduled appointments), so use a tag check if a repeat would cause harm.
+- Do any steps cost extra or need a connected account?
 - Are there any timing conflicts with other workflows?
 - Should the contact be removed from other workflows when this one starts?
 
@@ -94,9 +96,13 @@ Always include the timing calculation note on wait steps so the user gets the ma
 
 ---
 
+If the user only asks whether GHL can do something, or which trigger or action to use, answer that directly. Don't write out a full workflow.
+
+---
+
 ## Workflow Best Practices
 
-**Keep it simple.** If a workflow is getting complex with lots of branches, it's often better to split it into multiple smaller workflows that trigger each other using tags or webhook events.
+**Keep it simple.** If a workflow is getting complex with lots of branches, it's often better to split it into multiple smaller workflows that hand over using Add to Workflow or the Contact Tag trigger.
 
 **Name things clearly.** Suggest clear naming conventions: "New Lead - Nurture Sequence", "Post Appointment - Review Request", not "Workflow 1."
 

@@ -57,7 +57,7 @@ H2: [Summary / Key Takeaways]
 ```
 
 ### 4. Schema Markup
-Recommend the appropriate schema type and provide the JSON-LD. For blog posts this is typically Article or BlogPosting. If the post contains how-to steps, recommend HowTo schema. If it contains Q&A sections, recommend adding FAQPage schema for those sections.
+Recommend the appropriate schema type and provide the JSON-LD. For blog posts this is typically Article or BlogPosting. HowTo and FAQPage schema are optional. Google no longer shows rich results for either.
 
 ### 5. Internal Linking
 Suggest 3-5 types of pages to link to and from. Be specific about where in the content the links should appear and what anchor text to use.

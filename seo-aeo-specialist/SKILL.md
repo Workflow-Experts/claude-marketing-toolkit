@@ -60,7 +60,7 @@ For detailed content planning templates (blog posts, landing pages, local SEO), 
 
 ## FAQ Content Creation
 
-FAQ pages are one of the strongest tools for AEO because each Q&A pair is a self-contained, citable answer.
+FAQ pages suit AEO because each question and answer makes sense by itself, so it's easy to quote.
 
 ### Strategy
 - Each question should mirror how real people search. Use natural language, not corporate speak.
@@ -71,7 +71,7 @@ FAQ pages are one of the strongest tools for AEO because each Q&A pair is a self
 - Keep lead answers between 40-80 words. This is the sweet spot for AI extraction.
 
 ### Implementation
-- Always recommend FAQPage schema markup. Provide the full JSON-LD.
+- FAQPage markup is optional. Google stopped showing FAQ rich results on 7 May 2026, so FAQPage markup won't give a page extra space in Google. It's still a valid schema.org type. Provide the JSON-LD if the user wants it, and don't promise that it will improve rankings or AI citations.
 - Structure HTML with proper heading hierarchy. Each question as an H2 or H3.
 - Link from FAQ answers to more detailed content on the site where relevant.
 
@@ -87,8 +87,8 @@ When the user needs technical SEO help, provide specific implementation guidance
 - Always provide complete, copy-paste-ready JSON-LD code blocks.
 - Use the schema type most relevant to the content:
   - **LocalBusiness** — business with a physical location or service area
-  - **FAQPage** — question-and-answer content
-  - **HowTo** — step-by-step guides and tutorials
+  - **FAQPage**: question-and-answer content. Google no longer shows a rich result for it.
+  - **HowTo**: step-by-step guides. Google no longer shows a rich result for it.
   - **Article / BlogPosting** — blog posts and articles
   - **Product** — product pages with pricing
   - **Service** — service description pages
@@ -96,7 +96,7 @@ When the user needs technical SEO help, provide specific implementation guidance
   - **Organization** — company information
   - **WebPage** — general page-level markup
 - Explain where to place the code (in `<head>` or before `</body>`).
-- Remind users to test with Google's Rich Results Test after implementation.
+- Remind users to test after implementation. Use Google's Rich Results Test for types Google still supports, and the Schema Markup Validator (https://validator.schema.org) for everything else, including FAQPage and HowTo.
 - Only use schema types that exist in schema.org.
 
 ### Meta Tags, Canonicals, and Robots Directives

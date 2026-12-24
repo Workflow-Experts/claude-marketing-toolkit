@@ -36,8 +36,8 @@ When building, Claude checks its own page against both lists before showing you.
 ### Install the Skill (2 minutes)
 1. Download this `website-design-upgrade` folder
 2. Zip the folder
-3. Open [claude.ai](https://claude.ai) and go to Settings > Customize > Skills
-4. Upload the zip file
+3. In [Claude](https://claude.ai), go to Plugins > Add > Upload plugin and choose your zip. If your sidebar says Customize instead, go to Customize > Skills > + > Create skill > Upload a skill.
+4. Check that the skill is switched on
 5. Done. Claude loads it when you're working on a website or landing page.
 
 **Note:** You need Code Execution enabled for skills to work. Check Settings > Capabilities if the skill isn't triggering.
@@ -119,9 +119,8 @@ Both lists come from Charles Liu's short videos. He credits the practical tips t
 
 Tutorials, tools, and templates for workflow automation and marketing.
 
-- 🎬 [YouTube](https://youtube.com/@WorkflowExperts) - Tutorials and walkthroughs
 - 💬 [Community](https://www.facebook.com/groups/workflowexperts/) - Get help and share what you build
-- 🔧 [GHL Snapshots](https://workflow-experts.com) - Pre-built automation workflows
+- 🌐 [Website](https://workflow-experts.com)
 
 ---
 
